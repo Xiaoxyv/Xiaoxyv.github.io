@@ -13,7 +13,7 @@
 | 区块 | 内容 |
 |---|---|
 | Hero | 名字、一句话定位、bilibili / 网易云 / 知乎入口 |
-| About | 在做什么、听得最多的东西、剩余时间做什么 |
+| About | 写代码、听什么歌、诗和远方（画像取自 B 站签名与网易云歌单，不涉及仓库） |
 | Platforms | bilibili 与网易云的个人信息卡（头像、简介、粉丝/歌单等公开数据） |
 | Harmonica | 加密的口琴练习清单（曲目数由数据决定，当前 7 首） |
 | Contact | 联系方式（GitHub issue） |
@@ -57,7 +57,7 @@ python -m http.server 8000
 
 - 算法：口令 `PBKDF2-SHA256`（210 000 次迭代 + 16 字节随机 salt）派生 256 位密钥，
   再用 `AES-256-GCM`（12 字节随机 IV）加密 `harmonica.json`，密文与认证标签一起 base64 存放。
-- 解密全部在浏览器里用 WebCrypto 完成；口令不写进任何文件，也不发给任何服务器。
+- 解密全部在浏览器里用 WebCrypto 完成；口令不写入站点/仓库，也不发给任何服务器。本地开发脚本从 `HM_PASSWORD` 或受限 secret 文件读取。
 - 口令错了 → GCM 认证失败 → 页面只显示「口令不正确」，不会泄露任何明文片段。
 - 解锁结果存在 `sessionStorage`，刷新页面即失效。
 
@@ -96,14 +96,14 @@ Xiaoxyv/data/harmonica.enc.json     本站读取的密文
 ```powershell
 git add -A
 git commit -m "redesign: flat static homepage"
-git push origin main
+git push --force origin main   # 历史重写后的首次发布；之后普通 push
 ```
 
-## 旧站备份
+## 旧站清理
 
-旧版页面（"Hello World" + 几个小工具）完整快照在 `legacy-backup/2026-10-19/`，
-日期为拉取当天；因为站点根目录会整体部署，这个目录被 `.gitignore` 排除，仅作本地对照。
-旧站内容同时也永久保留在 git 历史中（提交 `be4528d Release v1.0` 及更早）。
+旧站快照及其中第三方 GPL/TJU 静态资源已删除，不随站点分发，不进入 Git。
+TriNotes/TJU 相关文件已从本地 Git 历史清除；远端强推后同步生效，
+GitHub 端缓存可能还需联系支持清理。
 
 ## 设计约定
 
