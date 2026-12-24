@@ -444,3 +444,23 @@ footer a:hover{color:var(--accent)}
   .heat-tooltip .tt-date { color: var(--ink); }
   .heat-tooltip .tt-row { color: var(--ink-2); }
 }
+.recorder-tools {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.rec-lock-btn {
+  padding: 4px 10px;
+  font-size: 11.5px;
+  border-radius: 6px;
+  border: 1px solid var(--line-2, #d6d8dc);
+  background: transparent;
+  color: var(--ink-2, #5c6470);
+  cursor: pointer;
+  font-family: inherit;
+}
+.rec-lock-btn:hover {
+  border-color: var(--accent, #0f9d68);
+  color: var(--accent, #0f9d68);
+}

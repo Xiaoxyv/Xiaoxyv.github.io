@@ -49,19 +49,22 @@
               <h3 id="heatmap-title"></h3>
               <p id="heatmap-summary" class="hint" aria-live="polite"></p>
             </div>
-            <div class="heat-legend">
-              <div class="heat-legend-group">
-                <span class="heat-legend-title">时段</span>
-                <span class="heat-legend-item"><i class="heat-dot morning"></i><span id="lg-morning"></span></span>
-                <span class="heat-legend-item"><i class="heat-dot afternoon"></i><span id="lg-afternoon"></span></span>
-                <span class="heat-legend-item"><i class="heat-dot evening"></i><span id="lg-evening"></span></span>
+            <div class="recorder-tools">
+              <div class="heat-legend">
+                <div class="heat-legend-group">
+                  <span class="heat-legend-title">时段</span>
+                  <span class="heat-legend-item"><i class="heat-dot morning"></i><span id="lg-morning"></span></span>
+                  <span class="heat-legend-item"><i class="heat-dot afternoon"></i><span id="lg-afternoon"></span></span>
+                  <span class="heat-legend-item"><i class="heat-dot evening"></i><span id="lg-evening"></span></span>
+                </div>
+                <div class="heat-legend-group">
+                  <span class="heat-legend-title">次数</span>
+                  <span class="heat-scale">
+                    <i class="s0"></i><i class="s1"></i><i class="s2"></i><i class="s3"></i>
+                  </span>
+                </div>
               </div>
-              <div class="heat-legend-group">
-                <span class="heat-legend-title">次数</span>
-                <span class="heat-scale">
-                  <i class="s0"></i><i class="s1"></i><i class="s2"></i><i class="s3"></i>
-                </span>
-              </div>
+              <button type="button" id="rec-lock-btn" class="rec-lock-btn">锁定</button>
             </div>
           </div>
 
