@@ -23,7 +23,7 @@
     <section id="recorder">
       <div class="sec-head"><h2>Recorder</h2><div class="ln"></div><span class="aside">静态记录 · 热力图</span></div>
       <div class="prose" style="margin-bottom:26px">
-        <p>记录仪目前以热力图展示每日记录条数。数据保存在 <code>Tools/recorder/data/records.json</code>，更新 JSON 并推送后，页面会读取最新内容。</p>
+        <p>热力图按每天的使用次数显示记录。数据保存在 <code>Tools/recorder/data/records.json</code>，更新 JSON 并推送后，页面会读取最新内容；将鼠标移到日期方格上可查看当天的记录时间。</p>
       </div>
       <div class="panel">
         <div class="recorder-toolbar">
@@ -31,10 +31,10 @@
             <h3 id="heatmap-year"></h3>
             <p id="heatmap-summary" class="hint" aria-live="polite">正在加载记录…</p>
           </div>
-          <div class="heat-legend" aria-label="记录数量图例">
-            <span>少</span><i class="heat-cell level-0"></i><i class="heat-cell level-1"></i>
-            <i class="heat-cell level-2"></i><i class="heat-cell level-3"></i>
-            <i class="heat-cell level-4"></i><span>多</span>
+          <div class="heat-legend" aria-label="记录时段图例">
+            <span><i class="heat-dot morning"></i>早 05–12</span>
+            <span><i class="heat-dot afternoon"></i>中 12–18</span>
+            <span><i class="heat-dot evening"></i>晚 18–05</span>
           </div>
         </div>
         <div class="heatmap-scroll">
