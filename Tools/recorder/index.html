@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b0d10">
-<title>记录仪 · Xiaoxyv</title>
+<title>Xiaoxyv</title>
 <link rel="stylesheet" href="../../assets/css/main.css">
 </head>
 <body>
@@ -21,44 +21,73 @@
 <main id="top">
   <div class="wrap">
     <section id="recorder">
-      <div class="sec-head"><h2>Recorder</h2><div class="ln"></div><span class="aside">热力图</span></div>
-      <div class="prose" style="margin-bottom:26px">
-        <p>热力图按每天的使用次数显示记录，将鼠标移到日期方格上可查看当天的记录时间。</p>
+
+      <!-- 锁定态 -->
+      <div id="rec-lock" class="panel lock-panel">
+        <h3>需要口令</h3>
+        <p id="lock-desc">此页面内容为加密存放，输入口令后解锁。</p>
+        <form id="rec-lock-form" class="field">
+          <input id="rec-lock-pass" type="password"
+                 placeholder="输入口令" autocomplete="current-password">
+          <button type="submit">解锁</button>
+        </form>
+        <div id="rec-lock-msg" class="msg"></div>
       </div>
-      <div class="panel recorder-panel">
-        <div class="recorder-toolbar">
-          <div class="recorder-heading">
-            <h3>记录热力图</h3>
-            <p id="heatmap-summary" class="hint" aria-live="polite">正在加载记录…</p>
-          </div>
-          <div class="heat-legend">
-            <div class="heat-legend-group" aria-label="时段图例">
-              <span class="heat-legend-title">时段</span>
-              <span class="heat-legend-item"><i class="heat-dot morning"></i>早 05–12</span>
-              <span class="heat-legend-item"><i class="heat-dot afternoon"></i>中 12–18</span>
-              <span class="heat-legend-item"><i class="heat-dot evening"></i>晚 18–05</span>
+
+      <!-- 解锁态：骨架为空，文字与数据由 JS 填充 -->
+      <div id="rec-content" hidden>
+        <div class="sec-head">
+          <h2 id="rec-heading"></h2>
+          <div class="ln"></div>
+          <span id="rec-aside" class="aside"></span>
+        </div>
+        <div class="prose" id="rec-prose" style="margin-bottom:26px"></div>
+
+        <div class="panel recorder-panel">
+          <div class="recorder-toolbar">
+            <div class="recorder-heading">
+              <h3 id="heatmap-title"></h3>
+              <p id="heatmap-summary" class="hint" aria-live="polite"></p>
+            </div>
+            <div class="heat-legend">
+              <div class="heat-legend-group">
+                <span class="heat-legend-title">时段</span>
+                <span class="heat-legend-item"><i class="heat-dot morning"></i><span id="lg-morning"></span></span>
+                <span class="heat-legend-item"><i class="heat-dot afternoon"></i><span id="lg-afternoon"></span></span>
+                <span class="heat-legend-item"><i class="heat-dot evening"></i><span id="lg-evening"></span></span>
+              </div>
+              <div class="heat-legend-group">
+                <span class="heat-legend-title">次数</span>
+                <span class="heat-scale">
+                  <i class="s0"></i><i class="s1"></i><i class="s2"></i><i class="s3"></i>
+                </span>
+              </div>
             </div>
           </div>
-        </div>
-        <div class="heatmap-scroll" aria-label="记录热力图">
-          <div id="heatmap" class="heatmap" role="img" aria-label="记录热力图"></div>
-        </div>
-        <div class="range-picker">
-          <svg id="range-chart" class="range-chart" preserveAspectRatio="none" aria-label="时间范围选择器"></svg>
-          <div class="range-labels">
-            <span id="range-left" class="range-label">—</span>
-            <span id="range-right" class="range-label">—</span>
+
+          <div class="heatmap-scroll">
+            <div id="heatmap" class="heatmap" role="img"></div>
           </div>
+
+          <div class="range-picker">
+            <svg id="range-chart" class="range-chart" preserveAspectRatio="none"></svg>
+            <div class="range-labels">
+              <span id="range-left">—</span>
+              <span id="range-right">—</span>
+            </div>
+          </div>
+
+          <p id="heatmap-error" class="msg err" role="alert"></p>
         </div>
-        <p id="heatmap-error" class="msg err" role="alert"></p>
       </div>
+
     </section>
   </div>
 </main>
 
 <footer>
   <div class="wrap row">
-    <span>© <span id="year"></span> Xiaoxyv </span>
+    <span>© <span id="year"></span> Xiaoxyv</span>
     <span class="mono"><a href="../../#tools">返回工具目录</a></span>
   </div>
 </footer>
