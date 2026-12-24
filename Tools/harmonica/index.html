@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0d10">
+<title>口琴工具 · Xiaoxyv</title>
+<link rel="stylesheet" href="../../assets/css/main.css">
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-in">
+    <a class="brand" href="../../"><span class="sq"></span>Xiaoxyv</a>
+    <div class="nav-links">
+      <a href="../../#tools">工具目录</a>
+      <a href="../../#contact">联系</a>
+    </div>
+  </div>
+</nav>
+
+<main id="top">
+  <div class="wrap">
+    <section id="harmonica" data-source="../../data/harmonica.enc.json">
+      <div class="sec-head"><h2>Harmonica</h2><div class="ln"></div><span class="aside">12 孔 · C 调 · 半音阶</span></div>
+
+      <div class="prose" style="margin-bottom:26px">
+        <p>
+          一份私人的练习清单，按原调转写成半音阶口琴的 <b>【孔号 + 吹/吸 + 按键】</b>指法。
+          曲谱用自己写的小工具从网上的简谱逐音转译，原调保留、不改编，需要升半音的地方老老实实标出按键。
+          只收有公开简谱的曲子；暂时只有主歌的会标上「待补充」。
+        </p>
+      </div>
+
+      <div class="panel">
+        <div id="locked" class="lock">
+          <h3>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="7" width="10" height="7" rx="1.6"/><path d="M5.5 7V5a2.5 2.5 0 1 1 5 0v2"/></svg>
+            需要口令
+          </h3>
+          <p>清单是加密存放的，页面端解密，服务器上看不到明文。输入口令即可展开。</p>
+          <form id="lock-form" class="field">
+            <input id="lock-pass" type="password" placeholder="输入口令" autocomplete="current-password" aria-label="口令">
+            <button type="submit">解锁</button>
+          </form>
+          <div id="lock-msg" class="msg"></div>
+        </div>
+
+        <div id="unlocked" hidden>
+          <div class="toolbar">
+            <span class="hint">点开任意一行查看指法；数据每次刷新需重新解锁。</span>
+            <span class="sp"></span>
+            <button id="print-all" class="ghost" type="button">打印</button>
+            <button id="relock" class="ghost" type="button">锁定</button>
+          </div>
+          <div id="songs"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap row">
+    <span>© <span id="year"></span> Xiaoxyv · 纯静态，无追踪</span>
+    <span class="mono"><a href="../../#tools">返回工具目录</a></span>
+  </div>
+</footer>
+<script src="../../assets/js/main.js"></script>
+<script src="../../assets/js/harmonica.js"></script>
+</body>
+</html>

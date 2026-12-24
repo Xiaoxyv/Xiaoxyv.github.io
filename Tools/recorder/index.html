@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0d10">
+<title>记录仪 · Xiaoxyv</title>
+<link rel="stylesheet" href="../../assets/css/main.css">
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-in">
+    <a class="brand" href="../../"><span class="sq"></span>Xiaoxyv</a>
+    <div class="nav-links">
+      <a href="../../#tools">工具目录</a>
+      <a href="../../#contact">联系</a>
+    </div>
+  </div>
+</nav>
+
+<main id="top">
+  <div class="wrap">
+    <section id="recorder">
+      <div class="sec-head"><h2>Recorder</h2><div class="ln"></div><span class="aside">静态记录 · 热力图</span></div>
+      <div class="prose" style="margin-bottom:26px">
+        <p>记录仪目前以热力图展示每日记录条数。数据保存在 <code>Tools/recorder/data/records.json</code>，更新 JSON 并推送后，页面会读取最新内容。</p>
+      </div>
+      <div class="panel">
+        <div class="recorder-toolbar">
+          <div>
+            <h3 id="heatmap-year"></h3>
+            <p id="heatmap-summary" class="hint" aria-live="polite">正在加载记录…</p>
+          </div>
+          <div class="heat-legend" aria-label="记录数量图例">
+            <span>少</span><i class="heat-cell level-0"></i><i class="heat-cell level-1"></i>
+            <i class="heat-cell level-2"></i><i class="heat-cell level-3"></i>
+            <i class="heat-cell level-4"></i><span>多</span>
+          </div>
+        </div>
+        <div class="heatmap-scroll">
+          <div id="heatmap" class="heatmap" role="img" aria-label="过去一年的每日记录热力图"></div>
+        </div>
+        <p id="heatmap-error" class="msg err" role="alert"></p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap row">
+    <span>© <span id="year"></span> Xiaoxyv · 纯静态，无追踪</span>
+    <span class="mono"><a href="../../#tools">返回工具目录</a></span>
+  </div>
+</footer>
+<script src="../../assets/js/main.js"></script>
+<script src="../../assets/js/recorder.js"></script>
+</body>
+</html>
