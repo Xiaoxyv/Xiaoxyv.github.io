@@ -2,6 +2,13 @@ const heatmap = document.getElementById("heatmap");
 const summary = document.getElementById("heatmap-summary");
 const yearLabel = document.getElementById("heatmap-year");
 const error = document.getElementById("heatmap-error");
+const tooltip = document.getElementById("heatmap-tooltip");
+
+const COLORS = {
+  morning: [52, 211, 153],
+  afternoon: [251, 146, 60],
+  evening: [96, 165, 250],
+};
 
 const dateKey = (date) => {
   const year = date.getFullYear();
@@ -18,6 +25,48 @@ function periodFor(timestamp) {
   if (hour >= 5 && hour < 12) return "morning";
   if (hour >= 12 && hour < 18) return "afternoon";
   return "evening";
+}
+
+let tooltipBound = false;
+
+function bindTooltip() {
+  if (tooltipBound || !heatmap || !tooltip) return;
+  tooltipBound = true;
+
+  const show = (cell) => {
+    const date = cell.dataset.date || "";
+    const count = Number(cell.dataset.count || 0);
+    const times = (cell.dataset.times || "").split(",").filter(Boolean);
+    tooltip.innerHTML =
+      `<div class="tt-date">${escapeHtml(date)}</div>` +
+      `<div class="tt-list">${count ? `${count} 次：${times.join("、")}` : "无记录"}</div>`;
+    tooltip.hidden = false;
+    const rect = cell.getBoundingClientRect();
+    const tw = tooltip.offsetWidth;
+    const th = tooltip.offsetHeight;
+    let x = rect.left + rect.width / 2 - tw / 2;
+    let y = rect.top - th - 8;
+    if (y < 8) y = rect.bottom + 8;
+    x = Math.max(8, Math.min(x, window.innerWidth - tw - 8));
+    tooltip.style.left = `${x}px`;
+    tooltip.style.top = `${y}px`;
+  };
+
+  const hide = () => { tooltip.hidden = true; };
+
+  heatmap.addEventListener("mouseover", (event) => {
+    const cell = event.target.closest(".heat-cell");
+    if (cell) show(cell);
+  });
+  heatmap.addEventListener("mouseout", (event) => {
+    const cell = event.target.closest(".heat-cell");
+    if (cell) hide();
+  });
+  heatmap.addEventListener("focusin", (event) => {
+    const cell = event.target.closest(".heat-cell");
+    if (cell) show(cell);
+  });
+  heatmap.addEventListener("focusout", () => hide());
 }
 
 function renderHeatmap(records) {
@@ -55,45 +104,74 @@ function renderHeatmap(records) {
     const count = timestamps.length;
     total += count;
     if (count > 0) activeDays += 1;
-    days.push({ date, key, timestamps });
+    days.push({
+      date,
+      key,
+      timestamps,
+      count,
+      isToday: date.getTime() === today.getTime(),
+    });
   }
 
   const monthLabels = new Map();
   days.forEach(({ date }, index) => {
-    if (date.getDate() <= 7) monthLabels.set(Math.floor(index / 7), date.toLocaleString("zh-CN", { month: "short" }));
+    const weekCol = Math.floor(index / 7);
+    if (date.getDate() <= 7 && !monthLabels.has(weekCol)) {
+      monthLabels.set(weekCol, date.toLocaleString("zh-CN", { month: "short" }));
+    }
   });
 
-  heatmap.innerHTML = monthLabels.size
-    ? Array.from({ length: Math.ceil(days.length / 7) }, (_, week) => {
-      const label = monthLabels.get(week) || "";
-      const cells = days.slice(week * 7, week * 7 + 7).map(({ key, timestamps }) => {
-        const periods = timestamps.map(periodFor);
-        const colors = {
-          morning: [52, 211, 153],
-          afternoon: [251, 146, 60],
-          evening: [96, 165, 250],
-        };
-        const strength = Math.min(0.35 + timestamps.length * 0.065, 1);
-        const segments = periods.map((period, index) => {
-          const start = (index / periods.length) * 100;
-          const end = ((index + 1) / periods.length) * 100;
-          const [red, green, blue] = colors[period];
-          return `rgba(${red},${green},${blue},${strength}) ${start}% ${end}%`;
-        });
-        const times = timestamps.map((timestamp) => escapeHtml(timestamp.slice(11, 19).replace(/:00$/, "")));
-        const title = timestamps.length
-          ? `${key}：${timestamps.length} 次；${times.join("、")}`
-          : `${key}：无记录`;
-        const style = segments.length
-          ? ` style="background:linear-gradient(90deg,${segments.join(",")})"`
-          : "";
-        return `<i class="heat-cell${timestamps.length ? " recorded" : ""}"${style} title="${title}" aria-hidden="true"></i>`;
-      }).join("");
-      return `<div class="heat-week"><span class="heat-month">${label}</span>${cells}</div>`;
-    }).join("")
-    : "";
+  heatmap.innerHTML = "";
+  const oldMonths = document.querySelector(".heatmap-months");
+  if (oldMonths) oldMonths.remove();
 
-  yearLabel.textContent = `${dateKey(firstDay).slice(0, 4)} – ${dateKey(today).slice(0, 4)}`;
+  const scroll = heatmap.closest(".heatmap-scroll");
+  if (scroll) {
+    const monthsRow = document.createElement("div");
+    monthsRow.className = "heatmap-months";
+    monthLabels.forEach((label, weekCol) => {
+      const span = document.createElement("span");
+      span.textContent = label;
+      span.style.setProperty("--col", weekCol);
+      monthsRow.appendChild(span);
+    });
+    scroll.appendChild(monthsRow);
+  }
+
+  const fragment = document.createDocumentFragment();
+  days.forEach(({ key, timestamps, count, isToday }) => {
+    const cell = document.createElement("button");
+    cell.type = "button";
+    cell.className = "heat-cell";
+    if (!count) cell.classList.add("is-empty");
+    if (isToday) cell.classList.add("is-today");
+    cell.dataset.date = key;
+    cell.dataset.count = String(count);
+    cell.dataset.times = timestamps
+      .map((ts) => ts.slice(11, 19).replace(/:00$/, ""))
+      .join(",");
+    cell.setAttribute(
+      "aria-label",
+      count ? `${key}，${count} 次记录` : `${key}，无记录`
+    );
+
+    if (count) {
+      const periods = timestamps.map(periodFor);
+      const strength = Math.min(0.35 + count * 0.065, 1);
+      const segments = periods.map((period, index) => {
+        const start = (index / periods.length) * 100;
+        const end = ((index + 1) / periods.length) * 100;
+        const [red, green, blue] = COLORS[period];
+        return `rgba(${red},${green},${blue},${strength}) ${start}% ${end}%`;
+      });
+      cell.style.background = `linear-gradient(90deg,${segments.join(",")})`;
+    }
+    fragment.appendChild(cell);
+  });
+  heatmap.appendChild(fragment);
+
+  yearLabel.textContent =
+    `${dateKey(firstDay).slice(0, 4)} – ${dateKey(today).slice(0, 4)}`;
   summary.textContent = `过去一年共 ${total} 次记录，覆盖 ${activeDays} 天`;
 }
 
@@ -112,4 +190,7 @@ async function loadRecords() {
   }
 }
 
-if (heatmap && summary && yearLabel && error) loadRecords();
+if (heatmap && summary && yearLabel && error) {
+  bindTooltip();
+  loadRecords();
+}

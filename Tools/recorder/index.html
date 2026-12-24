@@ -25,19 +25,19 @@
       <div class="prose" style="margin-bottom:26px">
         <p>热力图按每天的使用次数显示记录。数据保存在 <code>Tools/recorder/data/records.json</code>，更新 JSON 并推送后，页面会读取最新内容；将鼠标移到日期方格上可查看当天的记录时间。</p>
       </div>
-      <div class="panel">
+      <div class="panel recorder-panel">
         <div class="recorder-toolbar">
-          <div>
+          <div class="recorder-heading">
             <h3 id="heatmap-year"></h3>
             <p id="heatmap-summary" class="hint" aria-live="polite">正在加载记录…</p>
           </div>
-          <div class="heat-legend" aria-label="记录时段图例">
-            <span><i class="heat-dot morning"></i>早 05–12</span>
-            <span><i class="heat-dot afternoon"></i>中 12–18</span>
-            <span><i class="heat-dot evening"></i>晚 18–05</span>
-          </div>
+          <ul class="heat-legend" aria-label="记录时段图例">
+            <li><i class="heat-dot morning"></i>早 05–12</li>
+            <li><i class="heat-dot afternoon"></i>中 12–18</li>
+            <li><i class="heat-dot evening"></i>晚 18–05</li>
+          </ul>
         </div>
-        <div class="heatmap-scroll">
+        <div class="heatmap-scroll" tabindex="0" aria-label="热力图区域，可横向滚动">
           <div id="heatmap" class="heatmap" role="img" aria-label="过去一年的每日记录热力图"></div>
         </div>
         <p id="heatmap-error" class="msg err" role="alert"></p>
@@ -52,6 +52,9 @@
     <span class="mono"><a href="../../#tools">返回工具目录</a></span>
   </div>
 </footer>
+
+<div id="heatmap-tooltip" class="heat-tooltip" role="tooltip" hidden></div>
+
 <script src="../../assets/js/main.js"></script>
 <script src="../../assets/js/recorder.js"></script>
 </body>
