@@ -194,7 +194,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,"Cascadia Mono",monospace;fon
 .heatmap{display:flex;gap:4px;width:max-content;min-width:100%}
 .heat-week{display:grid;grid-template-rows:14px repeat(7,12px);gap:4px;flex:0 0 12px}
 .heat-month{font-size:9px;line-height:14px;color:var(--ink-3);white-space:nowrap}
-.heat-cell{display:block;width:12px;height:12px;border-radius:3px;background:var(--line)}
+.heat-cell{display:block;width:12px;height:12px;border-radius:3px;background:transparent}
 .heat-cell.recorded{outline:1px solid rgba(255,255,255,.08)}
 @media(max-width:560px){
   .recorder-toolbar{align-items:flex-start;flex-direction:column}
