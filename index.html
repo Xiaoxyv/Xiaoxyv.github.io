@@ -23,7 +23,7 @@
     <div class="nav-links">
       <a href="#about">关于</a>
       <a href="#platforms">平台</a>
-      <a href="#harmonica">口琴</a>
+      <a href="#tools">工具</a>
       <a href="#contact">联系</a>
     </div>
   </div>
@@ -115,40 +115,25 @@
       </p>
     </section>
 
-    <section id="harmonica">
-      <div class="sec-head"><h2>Harmonica</h2><div class="ln"></div><span class="aside">12 孔 · C 调 · 半音阶</span></div>
-
-      <div class="prose" style="margin-bottom:26px">
-        <p>
-          一份私人的练习清单，按原调转写成半音阶口琴的 <b>【孔号 + 吹/吸 + 按键】</b>指法。
-          曲谱用自己写的小工具从网上的简谱逐音转译，原调保留、不改编，需要升半音的地方老老实实标出按键。
-          只收有公开简谱的曲子；暂时只有主歌的会标上「待补充」。
-        </p>
-      </div>
-
-      <div class="panel">
-        <div id="locked" class="lock">
-          <h3>
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="7" width="10" height="7" rx="1.6"/><path d="M5.5 7V5a2.5 2.5 0 1 1 5 0v2"/></svg>
-            需要口令
-          </h3>
-          <p>清单是加密存放的，页面端解密，服务器上看不到明文。输入口令即可展开。</p>
-          <form id="lock-form" class="field">
-            <input id="lock-pass" type="password" placeholder="输入口令" autocomplete="current-password" aria-label="口令">
-            <button type="submit">解锁</button>
-          </form>
-          <div id="lock-msg" class="msg"></div>
-        </div>
-
-        <div id="unlocked" hidden>
-          <div class="toolbar">
-            <span class="hint">点开任意一行查看指法；数据每次刷新需重新解锁。</span>
-            <span class="sp"></span>
-            <button id="print-all" class="ghost" type="button">打印</button>
-            <button id="relock" class="ghost" type="button">锁定</button>
-          </div>
-          <div id="songs"></div>
-        </div>
+    <section id="tools">
+      <div class="sec-head"><h2>Tools</h2><div class="ln"></div><span class="aside">个人工具</span></div>
+      <div class="tool-grid">
+        <a class="tool-card" href="Tools/harmonica/">
+          <span class="tool-index">01</span>
+          <span class="tool-copy">
+            <strong>口琴工具</strong>
+            <span>12 孔 · C 调 · 半音阶练习清单</span>
+          </span>
+          <span class="tool-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="tool-card" href="Tools/recorder/">
+          <span class="tool-index">02</span>
+          <span class="tool-copy">
+            <strong>记录仪</strong>
+            <span>静态 JSON 记录 · 热力图</span>
+          </span>
+          <span class="tool-arrow" aria-hidden="true">→</span>
+        </a>
       </div>
     </section>
 

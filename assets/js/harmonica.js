@@ -132,7 +132,8 @@ async function boot() {
   if (!form) return;
 
   try {
-    const res = await fetch("data/harmonica.enc.json", { cache: "no-cache" });
+    const source = document.getElementById("harmonica")?.dataset.source || "data/harmonica.enc.json";
+    const res = await fetch(source, { cache: "no-cache" });
     if (!res.ok) throw new Error(String(res.status));
     state.payload = await res.json();
   } catch (e) {

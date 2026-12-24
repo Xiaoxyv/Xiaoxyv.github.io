@@ -15,7 +15,7 @@
 | Hero | 名字、一句话定位、bilibili / 网易云 / 知乎入口 |
 | About | 写代码、听什么歌、诗和远方（画像取自 B 站签名与网易云歌单，不涉及仓库） |
 | Platforms | bilibili 与网易云的个人信息卡（头像、简介、粉丝/歌单等公开数据） |
-| Harmonica | 加密的口琴练习清单（曲目数由数据决定，当前 7 首） |
+| Tools | 工具目录：口琴工具、记录仪 |
 | Contact | 联系方式（GitHub issue） |
 
 > 页面**不展示任何 GitHub 项目**，About 也不基于仓库内容撰写。
@@ -24,8 +24,13 @@
 
 ```
 Xiaoxyv/                        ← 仓库根目录 = 站点根目录
-├─ index.html                   # 全部内容都在这里
+├─ index.html                   # 个人主页与工具目录
 ├─ 404.html                     # GitHub Pages 的 404 页
+├─ Tools/
+│  ├─ harmonica/index.html      # 口琴练习清单
+│  └─ recorder/
+│     ├─ index.html             # 记录仪热力图
+│     └─ data/records.json      # 静态记录数据
 ├─ assets/
 │  ├─ css/main.css              # 全部样式（含深色/浅色适配与打印样式）
 │  ├─ img/
@@ -33,12 +38,16 @@ Xiaoxyv/                        ← 仓库根目录 = 站点根目录
 │  │  └─ netease.jpg            # 网易云头像（112×112）
 │  └─ js/
 │     ├─ main.js                # 平滑滚动、年份
-│     └─ harmonica.js           # 口琴清单：浏览器端解密 + 渲染
+│     ├─ harmonica.js           # 口琴清单：浏览器端解密 + 渲染
+│     └─ recorder.js            # 记录仪热力图
 ├─ data/
 │  └─ harmonica.enc.json        # AES-256-GCM 密文（由 Harmonica 工程生成）
 ├─ legacy-backup/2026-10-19/    # 旧站完整快照，仅本地留档（已 gitignore，不会部署）
 └─ .gitignore
 ```
+
+记录仪当前读取 `Tools/recorder/data/records.json`，暂定格式为 `{"records":[{"date":"YYYY-MM-DD"}]}`；
+同一天的多条记录会按条数显示不同热度。编辑 JSON 并推送即可更新静态页面，字段与展示方式后续可再调整。
 
 ## 本地预览
 
