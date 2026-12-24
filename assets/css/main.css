@@ -180,22 +180,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,"Cascadia Mono",monospace;fon
 .tool-copy span{font-size:12.5px;color:var(--ink-3)}
 .tool-arrow{color:var(--accent);font-size:18px}
 
-/* recorder heatmap */
-.recorder-toolbar{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:20px}
-.recorder-toolbar h3{margin-bottom:3px}
-.recorder-toolbar p{margin:0}
-.heat-legend{display:flex;align-items:center;gap:12px;font-size:11px;color:var(--ink-3);white-space:nowrap}
-.heat-legend span{display:flex;align-items:center;gap:5px}
-.heat-dot{display:inline-block;width:10px;height:10px;border-radius:3px}
-.heat-dot.morning{background:#34d399}
-.heat-dot.afternoon{background:#fb923c}
-.heat-dot.evening{background:#60a5fa}
-.heatmap-scroll{overflow-x:auto;padding:4px 0 10px}
-.heatmap{display:flex;gap:4px;width:max-content;min-width:100%}
-.heat-week{display:grid;grid-template-rows:14px repeat(7,12px);gap:4px;flex:0 0 12px}
-.heat-month{font-size:9px;line-height:14px;color:var(--ink-3);white-space:nowrap}
-.heat-cell{display:block;width:12px;height:12px;border-radius:3px;background:transparent}
-.heat-cell.recorded{outline:1px solid rgba(255,255,255,.08)}
+
 @media(max-width:560px){
   .recorder-toolbar{align-items:flex-start;flex-direction:column}
   .panel{padding:20px}
@@ -239,12 +224,13 @@ footer a:hover{color:var(--accent)}
 }
 .song.pending>summary{opacity:.55}
 .song.pending .k{color:var(--ink-3);border-style:dashed}
-/* ===== Recorder 热力图 UI 优化 ===== */
+
+/* ===== Recorder 热力图 ===== */
 #recorder .recorder-panel {
   padding: 22px 22px 18px;
-  border: 1px solid rgba(255, 255, 255, .06);
-  border-radius: 14px;
-  background: linear-gradient(180deg, #12161b 0%, #0e1216 100%);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, var(--surface) 0%, var(--bg-2) 100%);
 }
 
 #recorder .recorder-toolbar {
@@ -255,115 +241,149 @@ footer a:hover{color:var(--accent)}
   flex-wrap: wrap;
   margin-bottom: 14px;
 }
-
 #recorder .recorder-heading { min-width: 0; }
-
 #recorder .recorder-heading h3 {
   margin: 0 0 4px;
   font-size: 15px;
   font-weight: 600;
-  color: #eef1f5;
   letter-spacing: .02em;
+  color: var(--ink);
 }
-
 #recorder .recorder-heading .hint {
   margin: 0;
   font-size: 12.5px;
-  color: #9aa3ae;
-  line-height: 1.5;
+  color: var(--ink-2);
 }
 
-/* 图例：小方块与方格呼应 */
+/* 图例 */
 #recorder .heat-legend {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 18px;
+  flex-wrap: wrap;
   margin: 0;
   padding: 0;
-  list-style: none;
   font-size: 12px;
-  color: #9aa3ae;
+  color: var(--ink-2);
   white-space: nowrap;
 }
-
-#recorder .heat-legend li {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-#recorder .heat-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 3px;
-  display: inline-block;
-  flex: none;
-}
-#recorder .heat-dot.morning   { background: #34d399; }
+#recorder .heat-legend-group { display: inline-flex; align-items: center; gap: 10px; }
+#recorder .heat-legend-title { font-size: 11px; color: var(--ink-3); }
+#recorder .heat-legend-item { display: inline-flex; align-items: center; gap: 5px; }
+#recorder .heat-dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; flex: none; }
+#recorder .heat-dot.morning { background: #34d399; }
 #recorder .heat-dot.afternoon { background: #fb923c; }
-#recorder .heat-dot.evening   { background: #60a5fa; }
+#recorder .heat-dot.evening { background: #60a5fa; }
+#recorder .heat-scale { display: inline-flex; gap: 3px; }
+#recorder .heat-scale i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; }
+#recorder .heat-scale .s0 { background: #17141f; border: 1px solid rgba(167,139,250,.15); }
+#recorder .heat-scale .s1 { background: #403468; }
+#recorder .heat-scale .s2 { background: #6d4fc0; }
+#recorder .heat-scale .s3 { background: #a78bfa; }
 
-/* 横向滚动区 */
+/* 热力图容器（不滚动，窗口由 JS 按宽度计算） */
 #recorder .heatmap-scroll {
   position: relative;
-  overflow-x: auto;
-  overflow-y: hidden;
-  padding: 4px 2px 10px;
-  border-radius: 8px;
-  scrollbar-width: thin;
-  scrollbar-color: #2a3038 transparent;
+  overflow: hidden;
+  padding: 0 0 2px;
 }
-#recorder .heatmap-scroll::-webkit-scrollbar { height: 8px; }
-#recorder .heatmap-scroll::-webkit-scrollbar-track { background: transparent; }
-#recorder .heatmap-scroll::-webkit-scrollbar-thumb {
-  background: #2a3038;
-  border-radius: 999px;
-}
-#recorder .heatmap-scroll::-webkit-scrollbar-thumb:hover { background: #3a424c; }
 
-/* 网格：14px 方格 + 4px 间距，7 行按周排列 */
+/* 网格：7 行 × N 列（列数由 JS 的窗口决定） */
 #recorder .heatmap {
   display: grid;
   grid-auto-flow: column;
-  grid-template-rows: repeat(7, 14px);
-  grid-auto-columns: 14px;
-  gap: 4px;
-  min-width: max-content;
+  grid-template-rows: repeat(7, 12px);
+  grid-auto-columns: 12px;
+  gap: 3px;
+  padding-top: 18px;
+  width: max-content;
 }
 
-/* 方格通用样式（兼容 button / div 两种实现） */
-#recorder .heatmap > * {
-  width: 14px;
-  height: 14px;
-  border-radius: 3px;
-  background: #14181d;
-  border: 1px solid rgba(255, 255, 255, .04);
+/* 方格 */
+#recorder .heat-cell {
+  width: 12px;
+  height: 12px;
   padding: 0;
+  border: 0;
+  border-radius: 2px;
+  background: #17141f;
   cursor: pointer;
   appearance: none;
-  transition: transform .12s ease, box-shadow .12s ease, border-color .12s ease;
+  font-size: 0;
+  transition: transform .12s ease, box-shadow .12s ease;
 }
-
-#recorder .heatmap > *:hover,
-#recorder .heatmap > *:focus-visible {
-  transform: scale(1.18);
-  border-color: rgba(110, 231, 183, .7);
-  box-shadow: 0 0 0 2px rgba(110, 231, 183, .25);
+#recorder .heat-cell:hover,
+#recorder .heat-cell:focus-visible {
+  transform: scale(1.22);
+  box-shadow: 0 0 0 2px rgba(167,139,250,.55);
   outline: none;
   position: relative;
   z-index: 2;
 }
+#recorder .heat-cell.lvl-0 { background: #17141f; }
+#recorder .heat-cell.lvl-1 { background: #403468; }  /* 1 次 · 浅紫 */
+#recorder .heat-cell.lvl-2 { background: #6d4fc0; }  /* 2 次 · 中紫 */
+#recorder .heat-cell.lvl-3 { background: #a78bfa; }  /* 3+ 次 · 亮紫 */
+#recorder .heat-cell.is-today { box-shadow: inset 0 0 0 1px #a78bfa; }
+#recorder .heat-cell.is-outside { visibility: hidden; }
 
-/* 今日标记 */
-#recorder .heatmap > *.is-today {
-  border-color: #6ee7b7;
-  box-shadow: 0 0 0 1px rgba(110, 231, 183, .4);
+/* 月份标签：按列索引定位，列步长 12 + 3 = 15px */
+#recorder .heatmap-months {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 16px;
+  pointer-events: none;
+  z-index: 1;
+}
+#recorder .heatmap-months span {
+  position: absolute;
+  top: 0;
+  left: calc(var(--col, 0) * 15px);
+  font-size: 11px;
+  color: var(--ink-3);
+  white-space: nowrap;
 }
 
-/* 无记录的空格 */
-#recorder .heatmap > *.is-empty { background: #14181d; }
+/* 范围选择器：紫色折线 + 可拖动选区 */
+#recorder .range-picker { margin-top: 10px; }
+#recorder .range-chart {
+  display: block;
+  width: 100%;
+  height: 32px;
+  cursor: ew-resize;
+  user-select: none;
+  touch-action: none;
+}
+#recorder .rc-area { fill: rgba(167,139,250,.16); stroke: none; }
+#recorder .rc-line {
+  fill: none;
+  stroke: #a78bfa;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+#recorder .rc-mask { fill: rgba(0,0,0,.42); pointer-events: none; }
+#recorder .rc-selection {
+  fill: rgba(167,139,250,.12);
+  stroke: #a78bfa;
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+  cursor: grab;
+}
+#recorder .rc-selection:active { cursor: grabbing; }
 
-/* 自定义 tooltip */
+#recorder .range-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tooltip */
 .heat-tooltip {
   position: fixed;
   z-index: 9999;
@@ -372,65 +392,55 @@ footer a:hover{color:var(--accent)}
   padding: 8px 10px;
   border-radius: 8px;
   background: #0f1318;
-  border: 1px solid rgba(255, 255, 255, .1);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, .45);
+  border: 1px solid rgba(255,255,255,.1);
+  box-shadow: 0 8px 24px rgba(0,0,0,.45);
   color: #eef1f5;
   font-size: 12px;
   line-height: 1.5;
   font-family: "Microsoft YaHei UI", system-ui, sans-serif;
 }
 .heat-tooltip[hidden] { display: none; }
-.heat-tooltip .tt-date {
-  font-weight: 600;
-  margin-bottom: 4px;
-  color: #eef1f5;
-}
-.heat-tooltip .tt-list {
+.heat-tooltip .tt-date { font-weight: 600; margin-bottom: 6px; color: #eef1f5; }
+.heat-tooltip .tt-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
   color: #9aa3ae;
-  word-break: break-all;
+  font-variant-numeric: tabular-nums;
 }
-/* 热力图顶部为月份标签留白 */
-#recorder .heatmap {
-  padding-top: 18px;
+.heat-tooltip .tt-row i { width: 8px; height: 8px; border-radius: 2px; flex: none; }
+.heat-tooltip .tt-row i.morning { background: #34d399; }
+.heat-tooltip .tt-row i.afternoon { background: #fb923c; }
+.heat-tooltip .tt-row i.evening { background: #60a5fa; }
+.heat-tooltip .tt-empty { color: #69727e; }
+
+@media(max-width:560px){
+  #recorder .recorder-toolbar { flex-direction: column; align-items: flex-start; }
+  #recorder .recorder-panel { padding: 20px; }
 }
 
-/* 月份标签行：绝对定位在滚动容器顶部 */
-#recorder .heatmap-months {
-  position: absolute;
-  top: 0;
-  left: 2px;
-  height: 16px;
-  pointer-events: none;
-  z-index: 1;
-}
-
-#recorder .heatmap-months span {
-  position: absolute;
-  top: 0;
-  left: calc(var(--col, 0) * 18px);
-  font-size: 11px;
-  color: #69727e;
-  white-space: nowrap;
-}/* 热力图顶部为月份标签留白 */
-#recorder .heatmap {
-  padding-top: 18px;
-}
-
-/* 月份标签行：绝对定位在滚动容器顶部 */
-#recorder .heatmap-months {
-  position: absolute;
-  top: 0;
-  left: 2px;
-  height: 16px;
-  pointer-events: none;
-  z-index: 1;
-}
-
-#recorder .heatmap-months span {
-  position: absolute;
-  top: 0;
-  left: calc(var(--col, 0) * 18px);
-  font-size: 11px;
-  color: #69727e;
-  white-space: nowrap;
+/* 浅色模式 */
+@media (prefers-color-scheme: light){
+  #recorder .heat-cell { background: #efeaf7; }
+  #recorder .heat-cell.lvl-0 { background: #efeaf7; }
+  #recorder .heat-cell.lvl-1 { background: #c4b0e8; }
+  #recorder .heat-cell.lvl-2 { background: #9a7fe0; }
+  #recorder .heat-cell.lvl-3 { background: #7c5fd0; }
+  #recorder .heat-cell.is-today { box-shadow: inset 0 0 0 1px #7c5fd0; }
+  #recorder .heat-scale .s0 { background: #efeaf7; border-color: rgba(124,95,208,.25); }
+  #recorder .heat-scale .s1 { background: #c4b0e8; }
+  #recorder .heat-scale .s2 { background: #9a7fe0; }
+  #recorder .heat-scale .s3 { background: #7c5fd0; }
+  #recorder .rc-area { fill: rgba(124,95,208,.16); }
+  #recorder .rc-line { stroke: #7c5fd0; }
+  #recorder .rc-mask { fill: rgba(255,255,255,.55); }
+  #recorder .rc-selection { fill: rgba(124,95,208,.12); stroke: #7c5fd0; }
+  .heat-tooltip {
+    background: #fff;
+    border-color: var(--line-2);
+    color: var(--ink);
+    box-shadow: 0 8px 24px rgba(0,0,0,.12);
+  }
+  .heat-tooltip .tt-date { color: var(--ink); }
+  .heat-tooltip .tt-row { color: var(--ink-2); }
 }
